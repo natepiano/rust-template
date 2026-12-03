@@ -23,10 +23,9 @@ ignore = ["src/main.rs", ".claude"]
 [conditional.'crate_type == "bin"']
 ignore = ["src/lib.rs", ".claude"]
 
-# A workspace member inherits CI, formatting config, lints, and VCS from the
-# host workspace, so the standalone copies are dropped at generation time.
+# A member uses the host workspace's CI, Rust toolchain, formatting, and Git settings.
 [conditional.'workspace_member']
-ignore = [".github", ".gitignore", "rustfmt.toml", "taplo.toml"]
+ignore = [".github", ".gitignore", "rust-toolchain.toml", "rustfmt.toml", "taplo.toml"]
 
 [conditional.'workspace_member'.placeholders.published]
 type = "bool"

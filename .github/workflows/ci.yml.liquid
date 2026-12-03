@@ -26,17 +26,21 @@ jobs:
   format:
     name: Format Check
     runs-on: ubuntu-latest
+    env:
+      FMT_NIGHTLY: nightly-2026-09-03
     steps:
       - uses: actions/checkout@v6
 
-      - name: Install Rust nightly
-        uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: nightly
-          components: rustfmt
+      - name: Install the formatter toolchain and report versions
+        run: |
+          rustup toolchain install "$FMT_NIGHTLY" --profile minimal --component rustfmt
+          rustup --version
+          rustc "+$FMT_NIGHTLY" --version
+          cargo "+$FMT_NIGHTLY" --version
+          cargo "+$FMT_NIGHTLY" fmt --version
 
       - name: Check formatting
-        run: cargo +nightly fmt -- --check
+        run: cargo "+$FMT_NIGHTLY" fmt -- --check
 
   taplo:
     name: Taplo Check
@@ -173,7 +177,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Install cargo-mend
-        run: cargo install cargo-mend
+        run: cargo install cargo-mend --version 0.23.0 --locked
         env:
           RUSTC_BOOTSTRAP: 1
 

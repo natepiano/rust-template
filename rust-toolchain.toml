@@ -1,6 +1,5 @@
-# Every build, local and CI, uses this toolchain, so a Rust release changes
-# nothing until one commit moves `channel`. rustfmt comes from nightly
-# (`cargo +nightly fmt`), so it is not listed here.
+# Local builds and CI use this Rust version.
+# The CI format job uses the rustfmt version set by FMT_NIGHTLY.
 [toolchain]
 channel    = "1.100.1"
 components = ["clippy", "rust-analyzer", "rust-src"]
